@@ -45,7 +45,7 @@ Cotalk 是一个基于 Codeberg Issues 与 Gitalk 的评论系统，本文旨在
 
 点击 "计算"。
 
-![alt text](./images/cotalk-comments/cotalk-comments/cf-panel1.png)
+![alt text](./images/cotalk-comments/cf-panel1.png)
 
 点击 "Workers 和 Pages"。
 
