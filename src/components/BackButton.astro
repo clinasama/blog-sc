@@ -4,11 +4,48 @@ interface Props {
   href?: string;
   label?: string;
 }
-const { href = '/posts/', label = '返回' } = Astro.props;
+const { href = '/posts/', label = '返回上一页' } = Astro.props;
 ---
 
-<a href={href} class="back-btn" aria-label={label}>
+<a href={href} class="back-btn" aria-label={label} data-back-button>
   <svg viewBox="4 4 16 16" fill="currentColor" aria-hidden="true">
     <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
   </svg>
 </a>
+
+<script>
+  function canUseHistory(): boolean {
+    // Astro's ClientRouter stores an increasing index for in-app history
+    // entries. Index 0 means a direct visit (or a newly opened tab), where
+    // going back would leave the site, so the fallback href is used instead.
+    const index = window.history.state?.index;
+    return typeof index === 'number' && index > 0;
+  }
+
+  // ClientRouter re-runs inline scripts after each navigation; bind only once.
+  // The marker lives on window because <html> attributes are replaced on swap.
+  const win = window as Window & { __backButtonBound?: boolean };
+  if (!win.__backButtonBound) {
+    win.__backButtonBound = true;
+
+    // Capture phase: Astro's ClientRouter also listens on document and would
+    // otherwise claim the link first and follow the fallback href.
+    document.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const link = target.closest<HTMLAnchorElement>('[data-back-button]');
+        if (!link) return;
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!canUseHistory()) return;
+
+        event.preventDefault();
+        window.history.back();
+      },
+      true,
+    );
+  }
+</script>

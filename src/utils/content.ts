@@ -106,6 +106,27 @@ export function getExcerpt(markdown: string, maxLength = 200): string {
   return truncateText(text, maxLength);
 }
 
+const IMAGE_EXTENSION = /\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i;
+
+/**
+ * Cover sources must look like an URL or an image path. This filters out
+ * placeholders such as `image: api`, which otherwise render a broken image.
+ */
+function isCoverSource(value: string): boolean {
+  if (/^(?:https?:)?\/\//i.test(value) || /^data:image\//i.test(value)) return true;
+  if (value.startsWith('/') || value.startsWith('./') || value.startsWith('../')) return true;
+  return IMAGE_EXTENSION.test(value);
+}
+
+/** The usable cover image for a post, if it declares one. */
+export function getPostCover(post: Pick<Post, 'data'>): string | undefined {
+  for (const candidate of [post.data.image, post.data.cover]) {
+    const src = candidate?.trim();
+    if (src && isCoverSource(src)) return src;
+  }
+  return undefined;
+}
+
 /**
  * Frontmatter description, falling back to a cleaned excerpt from the body.
  * Pass `maxLength` for meta tags, cards and RSS.

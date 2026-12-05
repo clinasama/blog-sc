@@ -1,8 +1,0 @@
-astro.config.mjs
-src/content/posts/
-src/content/spec/
-src/config/siteConfig.ts
-src/config/tileConfig.ts
-src/config/commentConfig.ts
-src/config/friendsConfig.ts
-src/layouts/MetroLayout.astro

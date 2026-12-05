@@ -7,7 +7,7 @@ import PostLicense from '@/components/PostLicense.astro';
 import PostMeta from '@/components/PostMeta.astro';
 import TagChip from '@/components/TagChip.astro';
 import Comments from '@/components/Comments.astro';
-import { getAllPosts, getPostDescription } from '@/utils/content';
+import { getAllPosts, getPostCover, getPostDescription } from '@/utils/content';
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -20,12 +20,12 @@ const readingTime = (remarkPluginFrontmatter as { readingTime?: string } | undef
 const published = post.data.published ?? post.data.pubDate;
 const description = getPostDescription(post);
 const metaDescription = getPostDescription(post, 160);
-const coverImage = post.data.image ?? post.data.cover;
+const coverImage = getPostCover(post);
 ---
 
 <MetroLayout title={`${post.data.title} · mosaic`} description={metaDescription}>
   <article class="post-article">
-    <BackButton href="/posts/" label="返回文章列表" />
+    <BackButton href="/posts/" label="返回上一页" />
 
     <header class="post-header">
       {post.data.pinned && <span class="post-pinned">置顶</span>}
