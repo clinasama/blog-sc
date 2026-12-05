@@ -17,6 +17,7 @@ Live demo: <https://mosaic-example.netlify.app>
 - Tag cloud, Top 10 tag ranking and category index
 - RSS feed with categories and summaries
 - Giscus comments and license footer
+- Configurable site footer with RSS / sitemap links and custom HTML
 
 ## Quick start
 
@@ -32,6 +33,7 @@ Open <http://localhost:4321/>.
 | What | Where |
 | --- | --- |
 | Site title, description, domain, author, email, timezone, license | `src/config/siteConfig.ts` |
+| Footer copyright start year and custom HTML | `src/config/footerConfig.ts` |
 | Start screen tiles | `src/config/tileConfig.ts` |
 | Comments (Giscus) | `src/config/commentConfig.ts` |
 | Posts | `src/content/posts/*.md` |

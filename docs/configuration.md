@@ -6,6 +6,15 @@
 
 `timezone` 只影响带具体时间的日期；只写 `YYYY-MM-DD` 的日期会按原日历日期显示，不会被时区平移。
 
+## 页脚
+
+`src/config/footerConfig.ts`：
+
+- `since`：版权起始年份。设置为 `2024` 时显示为 `© 2024–2026`；省略则只显示当前年份。
+- `customHtml`：显示在版权行上方的自定义 HTML，可用于 ICP 备案、徽标等，仅放自己信任的内容。
+
+页脚默认包含 RSS、Sitemap 与 “Powered by Astro & Mosaic”。结构和样式分别在 `src/components/Footer.astro` 与 `src/styles/metro.css` 中维护。
+
 ## 磁贴
 
 `src/config/tileConfig.ts`：首页每一块磁贴的 `label` / `icon` / `href` / `size` / `color`。

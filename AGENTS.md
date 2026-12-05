@@ -14,6 +14,7 @@ Anyone creating a repo from it gets a working site with demo content.
 ## Where to change things
 
 - Site metadata → `src/config/siteConfig.ts`
+- Footer → `src/config/footerConfig.ts`
 - Start screen tiles → `src/config/tileConfig.ts`
 - Posts → `src/content/posts/*.md`
 - Tags / categories / archive → `src/pages/tags/`, `src/pages/categories/`, `src/pages/archive.astro`

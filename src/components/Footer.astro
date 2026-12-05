@@ -1,0 +1,55 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import { footerConfig, siteConfig } from '@/config';
+import { withBase } from '@/utils/url';
+
+const currentYear = new Date().getFullYear();
+const since = footerConfig.since;
+const yearRange =
+  typeof since === 'number' && since > 0 && since < currentYear
+    ? `${since}–${currentYear}`
+    : String(currentYear);
+const customHtml = footerConfig.customHtml?.trim();
+---
+
+<footer class="site-footer">
+  <div class="footer-rule" aria-hidden="true"></div>
+  <div class="footer-inner">
+    {customHtml && <div class="footer-custom" set:html={customHtml} />}
+
+    <div class="footer-row">
+      <span>&copy; {yearRange} {siteConfig.author}. All Rights Reserved.</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <a
+        class="footer-link"
+        href={withBase('/rss.xml')}
+        target="_blank"
+        rel="noopener"
+      >RSS</a>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <a
+        class="footer-link"
+        href={withBase('/sitemap-index.xml')}
+        target="_blank"
+        rel="noopener"
+      >Sitemap</a>
+    </div>
+
+    <div class="footer-row">
+      <span>Powered by</span>
+      <a
+        class="footer-link"
+        href="https://astro.build"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Astro</a>
+      <span aria-hidden="true">&amp;</span>
+      <a
+        class="footer-link"
+        href="https://github.com/clinasama/blog-sc"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Mosaic</a>
+    </div>
+  </div>
+</footer>

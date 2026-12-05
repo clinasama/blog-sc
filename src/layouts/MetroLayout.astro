@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import ThemeSwitcher from '@/components/ThemeSwitcher.astro';
 import FancyboxManager from '@/components/FancyboxManager.astro';
 import RepoCardRenderer from '@/components/RepoCardRenderer.astro';
+import Footer from '@/components/Footer.astro';
 import { siteConfig } from '@/config';
 import '@fontsource-variable/noto-sans';
 import '@fontsource-variable/noto-sans-sc';
@@ -51,6 +52,7 @@ const themeFixed = siteConfig.themeColor.fixed;
   <body>
     {!themeFixed && <ThemeSwitcher />}
     <slot />
+    <Footer />
     <FancyboxManager />
     <RepoCardRenderer />
   </body>

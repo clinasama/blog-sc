@@ -9,6 +9,13 @@ export interface TileConfig {
   color?: string;
 }
 
+export interface FooterConfig {
+  /** First year of the copyright range; omit to show only the current year. */
+  since?: number;
+  /** Trusted HTML rendered above the copyright row, e.g. an ICP filing. */
+  customHtml?: string;
+}
+
 export interface SiteConfig {
   title: string;
   description: string;
