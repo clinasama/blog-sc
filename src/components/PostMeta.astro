@@ -1,0 +1,64 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import { Icon } from 'astro-icon/components';
+import TagChip from './TagChip.astro';
+import { formatDate, toDateAttribute } from '@/utils/date';
+import { getCategoryUrl } from '@/utils/url';
+
+interface Props {
+  published?: Date;
+  updated?: Date;
+  author?: string;
+  readingTime?: string;
+  category?: string;
+  tags?: string[];
+}
+
+const { published, updated, author, readingTime, category, tags = [] } = Astro.props;
+const showUpdated =
+  !!updated && (!published || updated.getTime() !== published.getTime());
+---
+
+<div class="post-meta">
+  {published && (
+    <span class="post-meta-item">
+      <Icon name="fa7-solid:calendar-days" size={14} aria-hidden="true" />
+      <time datetime={toDateAttribute(published)}>{formatDate(published)}</time>
+    </span>
+  )}
+
+  {showUpdated && updated && (
+    <span class="post-meta-item">
+      <Icon name="fa7-solid:pen" size={13} aria-hidden="true" />
+      <time datetime={toDateAttribute(updated)}>更新于 {formatDate(updated)}</time>
+    </span>
+  )}
+
+  {author && (
+    <span class="post-meta-item">
+      <Icon name="fa7-solid:user" size={13} aria-hidden="true" />
+      <span>{author}</span>
+    </span>
+  )}
+
+  {readingTime && (
+    <span class="post-meta-item">
+      <Icon name="fa7-solid:clock" size={13} aria-hidden="true" />
+      <span>{readingTime}</span>
+    </span>
+  )}
+
+  {category && (
+    <a class="post-meta-item post-meta-link" href={getCategoryUrl(category)}>
+      <Icon name="fa7-solid:folder-open" size={13} aria-hidden="true" />
+      <span>{category}</span>
+    </a>
+  )}
+
+  {tags.length > 0 && (
+    <span class="post-meta-tags">
+      <Icon name="fa7-solid:tags" size={13} aria-hidden="true" />
+      {tags.map((tag) => <TagChip tag={tag} size="sm" />)}
+    </span>
+  )}
+</div>

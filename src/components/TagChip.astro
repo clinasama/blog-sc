@@ -1,0 +1,21 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import { getTagUrl } from '@/utils/url';
+
+interface Props {
+  tag: string;
+  count?: number;
+  size?: 'sm' | 'md';
+}
+
+const { tag, count, size = 'md' } = Astro.props;
+---
+
+<a
+  class:list={['tag-chip', { 'tag-chip-sm': size === 'sm' }]}
+  href={getTagUrl(tag)}
+  aria-label={`查看标签 ${tag} 的文章`}
+>
+  <span class="tag-chip-hash" aria-hidden="true">#</span>{tag}
+  {typeof count === 'number' && <span class="tag-chip-count">{count}</span>}
+</a>

@@ -1,0 +1,234 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import type { ArchiveYear } from '@/types';
+import { formatMonthDay } from '@/utils/date';
+import { getPostDate } from '@/utils/content';
+import { getPostUrl, withBase } from '@/utils/url';
+
+interface Props {
+  groups: ArchiveYear[];
+}
+
+const { groups } = Astro.props;
+const collapseOthers = groups.length > 1;
+---
+
+<section
+  class="archive-panel"
+  data-archive-panel
+  data-tags-url={withBase('/tags/')}
+  data-categories-url={withBase('/categories/')}
+  data-archive-url={withBase('/archive/')}
+>
+  <div class="archive-filter" hidden>
+    <div class="archive-filter-main">
+      <a class="archive-filter-link" data-filter-link href={withBase('/tags/')}>Tags</a>
+      <span class="archive-filter-sep" aria-hidden="true">/</span>
+      <strong class="archive-filter-values" data-filter-values></strong>
+      <span class="archive-filter-secondary" data-filter-secondary hidden></span>
+    </div>
+    <div class="archive-filter-actions">
+      <span class="archive-filter-count"><span data-filter-count>0</span> 篇</span>
+      <a class="archive-filter-clear" data-filter-clear href={withBase('/archive/')}>清除筛选</a>
+    </div>
+  </div>
+
+  {groups.map((group, index) => {
+    const collapsed = collapseOthers && index > 0;
+    const yearLabel = group.year > 0 ? String(group.year) : '未标注';
+    return (
+      <section
+        class="archive-year-block"
+        data-year={group.year}
+        data-count={group.posts.length}
+      >
+        <button
+          type="button"
+          class="archive-year-toggle"
+          aria-expanded={collapsed ? 'false' : 'true'}
+        >
+          <span class="archive-year-label">{yearLabel}</span>
+          <span class="archive-year-axis" aria-hidden="true">
+            <span class="archive-year-dot"></span>
+          </span>
+          <span class="archive-year-summary">
+            <span data-year-count>{group.posts.length}</span> 篇
+            <svg class="archive-year-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="archive-year-content" hidden={collapsed}>
+          {group.posts.map((post) => (
+            <a
+              class="archive-row"
+              href={getPostUrl(post.id)}
+              data-tags={JSON.stringify(post.data.tags)}
+              data-category={post.data.category ?? ''}
+            >
+              <span class="archive-row-date">{formatMonthDay(getPostDate(post))}</span>
+              <span class="archive-row-axis" aria-hidden="true">
+                <span class="archive-row-dot"></span>
+              </span>
+              <span class="archive-row-main">
+                {post.data.category && (
+                  <span class="archive-row-category">{post.data.category}</span>
+                )}
+                <span class="archive-row-title">{post.data.title}</span>
+              </span>
+              <span class="archive-row-tags">
+                {post.data.tags.map((tag) => `#${tag}`).join(' ')}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+
+  {groups.length === 0 && (
+    <p class="empty-state">还没有文章。发布第一篇后，这里会自动生成时间线。</p>
+  )}
+</section>
+
+<script>
+  const UNCATEGORIZED_LABEL = '未分类';
+
+  function setBlockCollapsed(block: HTMLElement, collapsed: boolean) {
+    const content = block.querySelector<HTMLElement>('.archive-year-content');
+    const toggle = block.querySelector<HTMLButtonElement>('.archive-year-toggle');
+    if (content) content.hidden = collapsed;
+    if (toggle) toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  }
+
+  function bindYearToggles(panel: HTMLElement) {
+    panel.querySelectorAll<HTMLButtonElement>('.archive-year-toggle').forEach((toggle) => {
+      if (toggle.dataset.bound === '1') return;
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('click', () => {
+        const block = toggle.closest<HTMLElement>('.archive-year-block');
+        const content = block?.querySelector<HTMLElement>('.archive-year-content');
+        if (!block || !content) return;
+        setBlockCollapsed(block, !content.hidden);
+      });
+    });
+  }
+
+  function renderFilterHeader(
+    panel: HTMLElement,
+    tags: string[],
+    categories: string[],
+    uncategorized: boolean,
+    count: number,
+  ) {
+    const header = panel.querySelector<HTMLElement>('.archive-filter');
+    if (!header) return;
+
+    const link = header.querySelector<HTMLAnchorElement>('[data-filter-link]');
+    const values = header.querySelector<HTMLElement>('[data-filter-values]');
+    const secondary = header.querySelector<HTMLElement>('[data-filter-secondary]');
+    const countEl = header.querySelector<HTMLElement>('[data-filter-count]');
+    const clear = header.querySelector<HTMLAnchorElement>('[data-filter-clear]');
+    if (!link || !values || !secondary || !countEl) return;
+
+    const hasTags = tags.length > 0;
+    const label = hasTags ? 'Tags' : 'Categories';
+    const primaryValues = hasTags
+      ? tags.map((tag) => `#${tag}`).join(' / ')
+      : uncategorized
+        ? UNCATEGORIZED_LABEL
+        : categories.join(' / ');
+
+    link.textContent = label;
+    link.href = (hasTags ? panel.dataset.tagsUrl : panel.dataset.categoriesUrl) || link.href;
+    values.textContent = primaryValues;
+
+    const secondaryParts: string[] = [];
+    if (hasTags && categories.length > 0) {
+      secondaryParts.push(`分类: ${categories.join(' / ')}`);
+    }
+    if (hasTags && uncategorized) {
+      secondaryParts.push(`分类: ${UNCATEGORIZED_LABEL}`);
+    }
+    secondary.textContent = secondaryParts.length > 0 ? `· ${secondaryParts.join(' · ')}` : '';
+    secondary.hidden = secondaryParts.length === 0;
+
+    countEl.textContent = String(count);
+    if (clear) clear.href = panel.dataset.archiveUrl || clear.href;
+    header.hidden = false;
+
+    const title = document.querySelector<HTMLElement>('[data-page-title]');
+    if (title) title.textContent = primaryValues;
+    const description = document.querySelector<HTMLElement>('[data-page-description]');
+    if (description) description.textContent = `${count} 篇匹配文章`;
+  }
+
+  function applyFilter(
+    panel: HTMLElement,
+    tags: string[],
+    categories: string[],
+    uncategorized: boolean,
+  ) {
+    const blocks = Array.from(panel.querySelectorAll<HTMLElement>('.archive-year-block'));
+    const visibleBlocks: HTMLElement[] = [];
+    let totalVisible = 0;
+
+    for (const block of blocks) {
+      const rows = Array.from(block.querySelectorAll<HTMLElement>('.archive-row'));
+      let visibleCount = 0;
+
+      for (const row of rows) {
+        let rowTags: string[] = [];
+        try {
+          rowTags = JSON.parse(row.dataset.tags || '[]') as string[];
+        } catch {
+          rowTags = [];
+        }
+        const rowCategory = row.dataset.category || '';
+
+        let match = true;
+        if (tags.length > 0) match = match && rowTags.some((tag) => tags.includes(tag));
+        if (categories.length > 0) match = match && categories.includes(rowCategory);
+        if (uncategorized) match = match && !rowCategory;
+
+        row.hidden = !match;
+        if (match) visibleCount++;
+      }
+
+      const countEl = block.querySelector<HTMLElement>('[data-year-count]');
+      if (countEl) countEl.textContent = String(visibleCount);
+      block.hidden = visibleCount === 0;
+      if (visibleCount > 0) {
+        visibleBlocks.push(block);
+        totalVisible += visibleCount;
+      }
+    }
+
+    visibleBlocks.forEach((block, index) => setBlockCollapsed(block, index > 0));
+    renderFilterHeader(panel, tags, categories, uncategorized, totalVisible);
+  }
+
+  function initArchivePanel() {
+    const panel = document.querySelector<HTMLElement>('[data-archive-panel]');
+    if (!panel || panel.dataset.ready === '1') return;
+    panel.dataset.ready = '1';
+
+    const params = new URLSearchParams(window.location.search);
+    const tags = params.getAll('tag').map((tag) => tag.trim()).filter(Boolean);
+    const categories = params.getAll('category').map((category) => category.trim()).filter(Boolean);
+    const uncategorized = params.get('uncategorized') === 'true';
+
+    bindYearToggles(panel);
+    if (tags.length > 0 || categories.length > 0 || uncategorized) {
+      applyFilter(panel, tags, categories, uncategorized);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initArchivePanel);
+  } else {
+    initArchivePanel();
+  }
+  document.addEventListener('astro:page-load', initArchivePanel);
+</script>

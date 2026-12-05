@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import PageNav from './PageNav.astro';
+
+type PageNavKey = 'posts' | 'archive' | 'tags' | 'categories';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  current?: PageNavKey;
+}
+
+const { title, eyebrow, description, current } = Astro.props;
+---
+
+<header class="screen-head">
+  <h1 data-page-title>{title}</h1>
+  {eyebrow && <p class="screen-eyebrow">{eyebrow}</p>}
+  {description && <p class="screen-description" data-page-description>{description}</p>}
+  {current && <PageNav current={current} />}
+</header>

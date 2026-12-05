@@ -1,0 +1,53 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import { Icon } from 'astro-icon/components';
+import MetroLayout from '@/layouts/MetroLayout.astro';
+import BackButton from '@/components/BackButton.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { getCategoryList, getPostsByDate } from '@/utils/content';
+
+const posts = await getPostsByDate();
+const categories = getCategoryList(posts);
+---
+
+<MetroLayout
+  title="Categories · mosaic"
+  description={`${categories.length} 个分类，共 ${posts.length} 篇文章`}
+>
+  <main style="min-height:100vh;padding:60px 0;">
+    <div style="padding:0 48px 8px;">
+      <BackButton href="/" label="返回开始屏幕" />
+    </div>
+    <PageHeader
+      title="Categories"
+      eyebrow="CATEGORIES"
+      description={`${categories.length} 个分类 · ${posts.length} 篇文章`}
+      current="categories"
+    />
+    <div class="page-content">
+      {categories.length === 0 ? (
+        <p class="empty-state">还没有分类。在文章 frontmatter 中添加 category 后会自动生成。</p>
+      ) : (
+        <div class="category-grid">
+          {categories.map((category) => (
+            <a class="category-card" href={category.url}>
+              <span class="category-icon">
+                <Icon name="fa7-solid:folder-open" size={20} aria-hidden="true" />
+              </span>
+              <div class="category-body">
+                <h2 class="category-name">{category.name}</h2>
+                <p class="category-count">{category.count} 篇文章</p>
+              </div>
+              <Icon
+                name="fa7-solid:chevron-right"
+                size={14}
+                class="category-arrow"
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+</MetroLayout>

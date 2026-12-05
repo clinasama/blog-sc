@@ -1,0 +1,72 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import MetroLayout from '@/layouts/MetroLayout.astro';
+import BackButton from '@/components/BackButton.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import TagChip from '@/components/TagChip.astro';
+import { getPostsByDate, getTagList } from '@/utils/content';
+import { getTagUrl } from '@/utils/url';
+
+const posts = await getPostsByDate();
+const tags = getTagList(posts);
+const alphabeticalTags = [...tags].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+const topTags = tags.slice(0, 10);
+const maxCount = topTags[0]?.count ?? 1;
+---
+
+<MetroLayout
+  title="Tags · mosaic"
+  description={`${tags.length} 个标签，共 ${posts.length} 篇文章`}
+>
+  <main style="min-height:100vh;padding:60px 0;">
+    <div style="padding:0 48px 8px;">
+      <BackButton href="/" label="返回开始屏幕" />
+    </div>
+    <PageHeader
+      title="Tags"
+      eyebrow="TAGS"
+      description={`${tags.length} 个标签 · ${posts.length} 篇文章`}
+      current="tags"
+    />
+    <div class="page-content">
+      {tags.length === 0 ? (
+        <p class="empty-state">还没有标签。在文章 frontmatter 中添加 tags 后会自动生成。</p>
+      ) : (
+        <>
+          <section class="content-card" aria-label="全部标签">
+            <div class="tag-cloud">
+              {alphabeticalTags.map((tag) => (
+                <TagChip tag={tag.name} count={tag.count} />
+              ))}
+            </div>
+          </section>
+
+          {topTags.length > 0 && (
+            <section class="content-card" aria-label="标签排行">
+              <h2>Top 10</h2>
+              <div class="tag-ranking">
+                {topTags.map((tag, index) => (
+                  <a class="tag-rank-row" href={getTagUrl(tag.name)}>
+                    <span class="tag-rank-index">{index + 1}</span>
+                    <span>
+                      <span class="tag-rank-top">
+                        <span class="tag-rank-name">#{tag.name}</span>
+                        <span class="tag-rank-count">{tag.count} 篇</span>
+                      </span>
+                      <span class="tag-rank-bar">
+                        <span
+                          class="tag-rank-fill"
+                          style={`width:${Math.max(6, (tag.count / maxCount) * 100)}%`}
+                        />
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  </main>
+</MetroLayout>

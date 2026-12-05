@@ -25,41 +25,41 @@ const { Content } = await render(entry);
 </MetroLayout>
 
 <style is:global>
-  .about-content :global(h2) {
+  .about-content h2 {
     font-size: 1.4rem;
     font-weight: 300;
     margin: 32px 0 12px;
   }
-  .about-content :global(h3) {
+  .about-content h3 {
     font-size: 1.1rem;
     font-weight: 400;
     margin: 24px 0 8px;
   }
-  .about-content :global(p) {
+  .about-content p {
     margin: 12px 0;
     line-height: 1.8;
   }
-  .about-content :global(ul),
-  .about-content :global(ol) {
+  .about-content ul,
+  .about-content ol {
     padding-left: 24px;
     margin: 12px 0;
   }
-  .about-content :global(li) { margin: 6px 0; }
-  .about-content :global(a) {
+  .about-content li { margin: 6px 0; }
+  .about-content a {
     color: var(--primary);
     text-decoration: none;
     border-bottom: 1px solid color-mix(in oklch, var(--primary) 40%, transparent);
   }
-  .about-content :global(a:hover) {
+  .about-content a:hover {
     border-bottom-color: var(--primary);
   }
-  .about-content :global(code) {
+  .about-content code {
     padding: 2px 6px;
     background: var(--bg-deep);
     font-size: 0.85em;
     color: var(--primary);
   }
-  .about-content :global(strong) {
+  .about-content strong {
     color: var(--primary);
     font-weight: 500;
   }

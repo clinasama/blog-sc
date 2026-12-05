@@ -10,7 +10,7 @@ export interface GiscusConfig {
   repoId: string;
   category: string;
   categoryId: string;
-  mapping: 'pathname' | 'title' | 'og:title' | 'specific' | 'number';
+  mapping: 'pathname' | 'url' | 'title' | 'og:title' | 'specific' | 'number';
   reactionsEnabled: '0' | '1';
   inputPosition: 'top' | 'bottom';
   lang: string;
@@ -33,7 +33,8 @@ export const commentConfig: CommentConfig = {
     repoId: 'R_kgDOQGZinw',
     category: 'General',
     categoryId: 'DIC_kwDOQGZin84Cw5RD',
-    mapping: 'slug',
+    // Giscus supports pathname, url, title, og:title, specific and number.
+    mapping: 'pathname',
     reactionsEnabled: '1',
     inputPosition: 'top',
     lang: 'zh-CN',

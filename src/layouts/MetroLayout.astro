@@ -9,11 +9,12 @@ import '@fontsource-variable/noto-sans';
 import '@fontsource-variable/noto-sans-sc';
 import '@fontsource-variable/jetbrains-mono';
 import '@/styles/metro.css';
+import '@/styles/content.css';
 
 interface Props { title?: string; description?: string }
 const {
-  title = 'Clina 的笔记本',
-  description = 'ClinaSaMa 的个人站点，使用 Mosaic 主题。',
+  title = siteConfig.title,
+  description = siteConfig.description,
 } = Astro.props;
 
 const defaultHue = siteConfig.themeColor.hue;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 export { siteConfig } from './siteConfig';
-export type { SiteConfig } from './siteConfig';
+export type { SiteConfig } from '@/types';
 
 export { tileConfig } from './tileConfig';
 

@@ -9,30 +9,68 @@ with demo posts — no configuration needed.
 
 Live demo: <https://mosaic-example.netlify.app>
 
+## Features
+
+- Windows 8 style tile start screen with flip navigation
+- Posts with `description`, `tags` and `category`
+- Archive timeline grouped by year, with client-side tag/category filtering
+- Tag cloud, Top 10 tag ranking and category index
+- RSS feed with categories and summaries
+- Giscus comments and license footer
+
 ## Quick start
 
 ```bash
 pnpm install
 pnpm dev
+```
 
-Open http://localhost:4321/.
-Customize
-What	Where
-Site title, domain, author, email	src/config/siteConfig.ts
-Start screen tiles	src/config/tileConfig.ts
-Comments (Giscus)	src/config/commentConfig.ts
-Posts	src/content/posts/*.md
-About / Friends page	src/content/spec/*.md
-Theme colors, fonts	src/styles/metro.css
-Custom remark/rehype	src/plugins/
-Enabling comments
+Open <http://localhost:4321/>.
 
-    Visit https://giscus.app and configure your repository.
+## Customize
 
-    Copy the generated data-repo-id and data-category-id.
+| What | Where |
+| --- | --- |
+| Site title, description, domain, author, email, timezone, license | `src/config/siteConfig.ts` |
+| Start screen tiles | `src/config/tileConfig.ts` |
+| Comments (Giscus) | `src/config/commentConfig.ts` |
+| Posts | `src/content/posts/*.md` |
+| About / Friends page | `src/content/spec/*.md` |
+| Theme colors, fonts | `src/styles/metro.css` |
+| Shared content page styles | `src/styles/content.css` |
+| Custom remark/rehype | `src/plugins/` |
 
-    Paste them into src/config/commentConfig.ts and set enabled: true.
+## Post frontmatter
 
-License
+```yaml
+---
+title: My First Blog Post
+published: 2026-01-15
+description: A short summary used by cards, post pages, RSS and meta tags.
+tags: [Astro, Blog]
+category: Tutorial
+draft: false
+---
+```
+
+- Missing `description` falls back to an excerpt from the article body.
+- Tags are trimmed, de-duplicated and empty values are removed.
+- Missing `category` is grouped as “未分类”.
+- Drafts are visible in `pnpm dev` and excluded from production builds.
+
+## Content pages
+
+- `/posts/` — article tiles with category, date and description
+- `/archive/` — year timeline with `?tag=`, `?category=` and `?uncategorized=true` filters
+- `/tags/` — all tags, counts and Top 10 ranking
+- `/categories/` — category cards with post counts
+
+## Enabling comments
+
+1. Visit <https://giscus.app> and configure your repository.
+2. Copy the generated `data-repo-id` and `data-category-id`.
+3. Paste them into `src/config/commentConfig.ts` and set `enabled: true`.
+
+## License
 
 Source code and demo content: MPL-2.0.

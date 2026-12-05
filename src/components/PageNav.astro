@@ -1,0 +1,31 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import { withBase } from '@/utils/url';
+
+type PageNavKey = 'posts' | 'archive' | 'tags' | 'categories';
+
+interface Props {
+  current?: PageNavKey;
+}
+
+const { current } = Astro.props;
+
+const links: { key: PageNavKey; label: string; href: string }[] = [
+  { key: 'posts', label: 'Posts', href: withBase('/posts/') },
+  { key: 'archive', label: 'Archive', href: withBase('/archive/') },
+  { key: 'tags', label: 'Tags', href: withBase('/tags/') },
+  { key: 'categories', label: 'Categories', href: withBase('/categories/') },
+];
+---
+
+<nav class="page-nav" aria-label="内容导航">
+  {links.map((link) => (
+    <a
+      class:list={['page-nav-link', { 'is-active': current === link.key }]}
+      href={link.href}
+      aria-current={current === link.key ? 'page' : undefined}
+    >
+      {link.label}
+    </a>
+  ))}
+</nav>

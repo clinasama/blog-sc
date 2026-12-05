@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MPL-2.0
 import { siteConfig } from '@/config';
+import { getDateYear } from '@/utils/date';
 
 interface Props {
   author?: string;
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { author, sourceLink, licenseName, licenseUrl, published } = Astro.props;
-const year = published ? new Date(published).getFullYear() : new Date().getFullYear();
+const year = published ? getDateYear(published) : new Date().getFullYear();
 const finalLicenseName = licenseName ?? siteConfig.license.defaultName;
 const finalLicenseUrl = licenseUrl ?? siteConfig.license.defaultUrl;
 const finalAuthor = author ?? siteConfig.author;

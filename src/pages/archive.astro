@@ -1,0 +1,38 @@
+---
+// SPDX-License-Identifier: MPL-2.0
+import MetroLayout from '@/layouts/MetroLayout.astro';
+import BackButton from '@/components/BackButton.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ArchivePanel from '@/components/ArchivePanel.astro';
+import {
+  getCategoryList,
+  getPostsByDate,
+  getTagList,
+  groupPostsByYear,
+} from '@/utils/content';
+
+const posts = await getPostsByDate();
+const groups = groupPostsByYear(posts);
+const tags = getTagList(posts);
+const categories = getCategoryList(posts);
+---
+
+<MetroLayout
+  title="Archive · mosaic"
+  description={`${posts.length} 篇文章，按年份归档`}
+>
+  <main style="min-height:100vh;padding:60px 0;">
+    <div style="padding:0 48px 8px;">
+      <BackButton href="/" label="返回开始屏幕" />
+    </div>
+    <PageHeader
+      title="Archive"
+      eyebrow="ARCHIVE"
+      description={`${posts.length} 篇文章 · ${tags.length} 个标签 · ${categories.length} 个分类`}
+      current="archive"
+    />
+    <div class="page-content">
+      <ArchivePanel groups={groups} />
+    </div>
+  </main>
+</MetroLayout>

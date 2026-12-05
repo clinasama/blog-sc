@@ -16,7 +16,9 @@ Anyone creating a repo from it gets a working site with demo content.
 - Site metadata → `src/config/siteConfig.ts`
 - Start screen tiles → `src/config/tileConfig.ts`
 - Posts → `src/content/posts/*.md`
-- Theme → `src/styles/metro.css`
+- Tags / categories / archive → `src/pages/tags/`, `src/pages/categories/`, `src/pages/archive.astro`
+- Post data helpers → `src/utils/content.ts`
+- Theme → `src/styles/metro.css`, `src/styles/content.css`
 - Custom remark/rehype → `src/plugins/`
 
 ## Verify

@@ -11,9 +11,18 @@ const posts = defineCollection({
     pubDate: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
-    description: z.string().optional(),
-    tags: z.array(z.string()).default([]),
-    category: z.string().optional(),
+    description: z
+      .string()
+      .optional()
+      .transform((value) => value?.trim() || undefined),
+    tags: z
+      .array(z.string())
+      .default([])
+      .transform((tags) => [...new Set(tags.map((tag) => tag.trim()).filter(Boolean))]),
+    category: z
+      .string()
+      .optional()
+      .transform((value) => value?.trim() || undefined),
     cover: z.string().optional(),
     image: z.string().optional(),
     pinned: z.boolean().default(false),

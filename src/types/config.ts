@@ -11,12 +11,20 @@ export interface TileConfig {
 
 export interface SiteConfig {
   title: string;
+  description: string;
   domain: string;
   author: string;
   email: string;
   github: string;
+  /** IANA timezone used for dates that include a time. */
+  timezone?: string;
   themeColor: {
     hue: number;
     fixed: boolean;
+  };
+  license: {
+    enabled: boolean;
+    defaultName: string;
+    defaultUrl: string;
   };
 }

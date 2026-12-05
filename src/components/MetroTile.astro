@@ -8,18 +8,57 @@ interface Props {
   href: string;
   size?: 'medium' | 'wide' | 'large';
   color?: string;
+  /** Short summary shown on the back of post tiles. */
+  description?: string;
+  category?: string;
+  date?: string;
+  tags?: string[];
 }
-const { label, icon, href, size = 'medium', color = 'var(--accent)' } = Astro.props;
+
+const {
+  label,
+  icon,
+  href,
+  size = 'medium',
+  color = 'var(--accent)',
+  description,
+  category,
+  date,
+  tags = [],
+} = Astro.props;
 ---
 
-<a class:list={['tile', `tile-${size}`]} href={href} data-href={href} style={`--tile-bg:${color}`}>
+<a
+  class:list={['tile', `tile-${size}`]}
+  href={href}
+  data-href={href}
+  style={`--tile-bg:${color}`}
+  title={label}
+>
   <div class="tile-scene">
     <div class="tile-face tile-front">
-      <Icon name={icon} size={44} class="tile-icon" />
-      <span class="tile-label">{label}</span>
+      <div class="tile-front-top">
+        <Icon name={icon} size={44} class="tile-icon" />
+        {category && <span class="tile-category">{category}</span>}
+      </div>
+      <div class="tile-front-bottom">
+        <span class="tile-label">{label}</span>
+        {date && <span class="tile-date">{date}</span>}
+      </div>
     </div>
     <div class="tile-face tile-back">
-      <span class="tile-label">{label}</span>
+      <div class="tile-back-inner">
+        {description ? (
+          <p class="tile-description">{description}</p>
+        ) : (
+          <span class="tile-label">{label}</span>
+        )}
+        {tags.length > 0 && (
+          <div class="tile-tags">
+            {tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
+          </div>
+        )}
+      </div>
     </div>
   </div>
 </a>
@@ -40,13 +79,56 @@ const { label, icon, href, size = 'medium', color = 'var(--accent)' } = Astro.pr
     padding: 14px;
     background: var(--tile-bg);
   }
+  .tile-front-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tile-category {
+    max-width: 70%;
+    padding: 2px 6px;
+    overflow: hidden;
+    font-size: .66rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, .2);
+  }
+  .tile-front-bottom { display: flex; flex-direction: column; gap: 2px; }
   .tile-back {
     transform: rotateY(180deg);
     background: #fff; color: var(--tile-bg);
-    justify-content: center; align-items: center;
-    font-size: 1.3rem; font-weight: 300;
+    justify-content: center;
+  }
+  .tile-back-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
   }
   .tile-label { font-size: 1rem; font-weight: 300; }
+  .tile-date { font-size: .7rem; opacity: .72; }
+  .tile-description {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: .78rem;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+  }
+  .tile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: .68rem;
+    opacity: .7;
+  }
   .tile:active .tile-scene { transform: scale(.96); }
 </style>
 
