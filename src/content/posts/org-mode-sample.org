@@ -1,0 +1,58 @@
+#+TITLE: Org-mode 语法示例
+#+DATE: 2026-12-13
+#+DESCRIPTION: Org-mode 文章的常用语法与渲染效果示例。
+#+TAGS: Org Astro
+#+CATEGORY: 教程
+#+SLUG: org-mode-sample
+#+DRAFT: false
+
+这是一篇用 Org-mode 编写的示例文章。它和 Markdown 文章一样参与标签、分类、归档与 RSS，并复用同一套代码高亮和阅读时间。
+
+* 行内标记
+支持 *粗体* 、 /斜体/ 、 _下划线_ 、 +删除线+ 、 ~行内代码~ 与 =verbatim= 。Org 的标记符号两侧通常需要空格，因此在中文里写成 “*粗体* 、” 这种形式。
+
+** 列表与任务
+- 普通列表项
+- 嵌套列表
+  - 第二层
+  - 另一个嵌套项
+- [ ] 待办事项
+- [X] 已完成事项
+
+*** 有序列表
+1. 第一步
+2. 第二步
+3. 第三步
+
+*** 描述列表
+- Astro :: 本站使用的静态站点框架
+- Org-mode :: 一种基于纯文本的写作格式
+
+* 代码与表格
+#+CAPTION: 一个带标题的代码块
+#+BEGIN_SRC js
+const posts = ['markdown', 'org'];
+console.log(posts.map((type) => `/posts/hello-${type}/`));
+#+END_SRC
+
+| 功能 | 状态 |
+|------+------|
+| 代码高亮 | 可用 |
+| 阅读时间 | 可用 |
+| 标签与归档 | 可用 |
+
+* 引用与提示
+#+BEGIN_QUOTE
+Org 文件会被转换成 Markdown，再交给 Astro 现有的 Markdown 管线渲染。
+#+END_QUOTE
+
+#+BEGIN_TIP
+特殊块会显示为带标题的引用块。
+#+END_TIP
+
+* 链接与脚注
+外部链接：[[https://astro.build][Astro 官网]]。站内链接：[[file:./sequoia-pgp-openssl-nixos.md][另一篇文章]]。
+
+Org 也支持脚注[fn:1]。
+
+[fn:1] 这是脚注内容，会渲染在文章末尾。

@@ -10,7 +10,26 @@ import { getCategoryUrl, UNCATEGORIZED } from './url';
  */
 export async function getAllPosts(options: { includeDrafts?: boolean } = {}): Promise<Post[]> {
   const includeDrafts = options.includeDrafts ?? !import.meta.env.PROD;
-  return getCollection('posts', ({ data }) => includeDrafts || !data.draft);
+  const isVisible = ({ data }: Post) => includeDrafts || !data.draft;
+
+  const [markdownPosts, orgPosts] = await Promise.all([
+    getCollection('posts', isVisible),
+    getCollection('orgPosts', isVisible),
+  ]);
+
+  const posts = [...markdownPosts, ...orgPosts];
+  const seen = new Set<string>();
+  for (const post of posts) {
+    if (seen.has(post.id)) {
+      throw new Error(
+        `Duplicate post id "${post.id}". A Markdown and an Org post share the same slug; ` +
+          'rename one file or set a different slug.',
+      );
+    }
+    seen.add(post.id);
+  }
+
+  return posts;
 }
 
 /** The date used for sorting, display and grouping. */

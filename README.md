@@ -18,6 +18,7 @@ Live demo: <https://mosaic-example.netlify.app>
 - RSS feed with categories and summaries
 - Giscus comments and license footer
 - Configurable site footer with RSS / sitemap links and custom HTML
+- Markdown/MDX and Org-mode posts with the same rendering pipeline
 
 ## Quick start
 
@@ -36,7 +37,7 @@ Open <http://localhost:4321/>.
 | Footer copyright start year and custom HTML | `src/config/footerConfig.ts` |
 | Start screen tiles | `src/config/tileConfig.ts` |
 | Comments (Giscus) | `src/config/commentConfig.ts` |
-| Posts | `src/content/posts/*.md` |
+| Posts | `src/content/posts/*.{md,mdx,org}` |
 | About / Friends page | `src/content/spec/*.md` |
 | Theme colors, fonts | `src/styles/metro.css` |
 | Shared content page styles | `src/styles/content.css` |
@@ -59,6 +60,38 @@ draft: false
 - Tags are trimmed, de-duplicated and empty values are removed.
 - Missing `category` is grouped as “未分类”.
 - Drafts are visible in `pnpm dev` and excluded from production builds.
+
+## Org-mode posts
+
+Org files are picked up from the same directory and use Org keywords instead of
+YAML frontmatter:
+
+```org
+#+TITLE: My Org post
+#+DATE: 2026-12-13
+#+DESCRIPTION: A short summary used by cards and RSS.
+#+TAGS: Astro Org
+#+CATEGORY: Tutorial
+#+DRAFT: false
+#+SLUG: my-org-post
+
+* First section
+Some text with *bold*, /italic/ and a [[https://astro.build][link]].
+```
+
+Create a post from the command line:
+
+```bash
+pnpm new-post "My new post"        # Markdown, the default
+pnpm new-post --org "我的文章"      # Org-mode
+pnpm new-post drafts/hello.org     # Org-mode in a subdirectory
+```
+
+Org posts are parsed with `uniorg`, converted to Markdown and rendered through
+the same Astro pipeline as regular posts, so code highlighting, reading time,
+image lightbox, tags, categories, archive and RSS all keep working. See
+[configuration](docs/configuration.md#org-mode) for the supported keywords and
+syntax.
 
 ## Content pages
 
