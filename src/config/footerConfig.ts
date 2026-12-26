@@ -15,5 +15,5 @@ export const footerConfig: FooterConfig = {
    * Example:
    * customHtml: '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备00000000号</a>',
    */
-  customHtml: '<a href="https://icp.gov.moe/20255517.html/" target="_blank" rel="noopener noreferrer">萌ICP备20255517号</a>',
+  customHtml: '<a href="https://icp.gov.moe/20255517.html" target="_blank" rel="noopener noreferrer">萌ICP备20255517号</a>',
 };
